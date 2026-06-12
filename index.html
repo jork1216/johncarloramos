@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>John Carlo Ramos | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" data-header>
+      <a class="brand" href="#home" aria-label="John Carlo Ramos home">
+        <span class="brand-mark">JCR</span>
+        <span>John Carlo Ramos</span>
+      </a>
+
+      <button class="icon-button menu-toggle" type="button" aria-label="Toggle navigation" data-menu-toggle>
+        <i data-lucide="menu"></i>
+      </button>
+
+      <nav class="site-nav" data-nav>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button class="theme-toggle" type="button" aria-label="Toggle theme" data-theme-toggle>
+        <i data-lucide="sun"></i>
+        <span>Light</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">Automation Specialist & Web Developer</p>
+          <h1>Save time and improve customer handling.</h1>
+          <p class="hero-summary">
+            I create websites and automated systems that save time and improve customer handling.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#work">
+              <i data-lucide="arrow-right"></i>
+              View Work
+            </a>
+            <a class="button secondary" href="#contact">
+              <i data-lucide="send"></i>
+              Contact Me
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-media" aria-label="Portrait placeholder">
+          <img
+            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80"
+            alt="Workspace automation placeholder"
+          />
+          <div class="status-card">
+            <span class="status-dot"></span>
+            <span>18 workflows automated this year</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="work">
+        <div class="section-heading">
+          <p class="eyebrow">Selected work</p>
+          <h2>Recent projects</h2>
+        </div>
+        <div class="project-grid" data-projects></div>
+      </section>
+
+      <section class="section split" id="about">
+        <div class="section-heading">
+          <p class="eyebrow">About</p>
+          <h2>Web Developer and Automation Specialist for small businesses.</h2>
+        </div>
+        <div class="about-copy">
+          <p>
+            I create modern websites, lead capture forms, and automation 
+            workflows that save time, organize customer information, and 
+            make daily business tasks easier.
+          </p>
+          <div class="skills" data-skills></div>
+        </div>
+      </section>
+
+      <section class="section" id="services">
+        <div class="section-heading">
+          <p class="eyebrow">Services</p>
+          <h2>Ways I can help</h2>
+        </div>
+        <div class="service-grid">
+          <article>
+            <i data-lucide="layout-dashboard"></i>
+            <h3>Workflow Automation</h3>
+            <p>Custom automations for forms, CRMs, email, spreadsheets, task boards, and databases.</p>
+          </article>
+          <article>
+            <i data-lucide="code-2"></i>
+            <h3>Website Development</h3>
+            <p>Clean, responsive websites for businesses, portfolios, service pages, product showcases, 
+              and customer inquiry forms.
+            </p>
+          </article>
+          <article>
+            <i data-lucide="line-chart"></i>
+            <h3>Lead Capture Systems</h3>
+            <p>Systems that collect customer inquiries, save lead details, send confirmations, and notify the 
+              business owner automatically.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section timeline-section">
+        <div class="section-heading">
+          <p class="eyebrow">Experience</p>
+          <h2>Career snapshot</h2>
+        </div>
+        <div class="timeline" data-timeline></div>
+      </section>
+
+      <section class="section contact-section" id="contact">
+        <div class="contact-panel">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2>Have a project in mind?</h2>
+            <p>Send a note and I will get back within two business days.</p>
+          </div>
+
+          <form class="contact-form" data-contact-form>
+            <label>
+              Name
+              <input type="text" name="name" placeholder="Juan Dela Cruz" required />
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" placeholder="juan.delacruz@gmail.com" required />
+            </label>
+            <label>
+              Message
+              <textarea name="message" rows="5" placeholder="I need a website for my business." required></textarea>
+            </label>
+            <button class="button primary" type="submit">
+              <i data-lucide="send"></i>
+              Send Message
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>&copy; <span data-year></span> John Carlo Ramos</span>
+      <div class="social-links">
+        <a href="#" aria-label="GitHub"><i data-lucide="github"></i></a>
+        <a href="#" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+        <a href="#" aria-label="Mail"><i data-lucide="mail"></i></a>
+      </div>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
