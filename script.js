@@ -1,8 +1,9 @@
 const projects = [
   {
-    title: "Smart Lead Routing System",
-    category: "CRM Automation",
-    description: "A mock intake workflow that scores leads, assigns owners, updates the CRM, and sends tailored follow-ups.",
+    title: "Flower Shop Messenger Ordering Automation",
+    category: "Messenger Automation",
+    description: "Built a Messenger assistant for a flower shop Facebook Page to make customer inquiries easier to manage. Customers can view the catalog, start an order, or request staff assistance through simple buttons. The system helps the business respond faster, organize customer requests, and avoid the bot interrupting when staff takes over.",
+    image: "images/FlowerShop PH Chatbot Workflow.png",
     link: "#"
   },
   {
@@ -61,13 +62,17 @@ function renderProjects() {
     .map(
       (project) => `
         <article class="project-card">
-          <div class="project-placeholder">Placeholder</div>
+          ${
+            project.image
+              ? `<img class="project-image" src="${project.image}" alt="${project.title}" />`
+              : `<div class="project-placeholder">Placeholder</div>`
+          }
           <div class="project-card-content">
             <div class="project-card-header">
               <h3>${project.title}</h3>
-              <span class="tag">${project.category}</span>
             </div>
             <p>${project.description}</p>
+            <span class="tag">${project.category}</span>
             <a href="${project.link}" aria-label="View ${project.title}">
               View case study
               <i data-lucide="arrow-up-right"></i>
