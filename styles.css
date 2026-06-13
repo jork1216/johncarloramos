@@ -271,6 +271,15 @@ h3 {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.project-card:hover,
+.project-card:focus-visible {
+  border-color: color-mix(in srgb, var(--accent) 70%, var(--line));
+  transform: translateY(-2px);
+  outline: none;
 }
 
 .project-card-content {
@@ -303,7 +312,7 @@ h3 {
   margin-bottom: 14px;
 }
 
-.project-card a {
+.project-card-action {
   display: inline-flex;
   align-items: center;
   gap: 6px;

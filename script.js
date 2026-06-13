@@ -1,53 +1,4 @@
-const projects = [
-  {
-    title: "Flower Shop Messenger Ordering Automation",
-    category: "Messenger Automation",
-    description: "Built a Messenger assistant for a flower shop Facebook Page to make customer inquiries easier to manage. Customers can view the catalog, start an order, or request staff assistance through simple buttons. The system helps the business respond faster, organize customer requests, and avoid the bot interrupting when staff takes over.",
-    image: "images/FlowerShop PH Chatbot Workflow.png",
-    link: "#"
-  },
-  {
-    title: "AI Support Triage Desk",
-    category: "Helpdesk AI",
-    description: "A sample helpdesk workflow that summarizes tickets, detects urgency, tags categories, and drafts replies.",
-    link: "#"
-  },
-  {
-    title: "Weekly KPI Report Bot",
-    category: "Data Workflow",
-    description: "A reporting automation that collects spreadsheet data, writes plain-language summaries, and emails updates.",
-    link: "#"
-  }
-];
-
-const skills = [
-  "n8n",
-  "Google Script",
-  "OpenAI API",
-  "Chatbots",
-  "Webhooks",
-  "Google Sheets",
-  "JavaScript",
-  "HTML / CSS"
-];
-
-const timeline = [
-  {
-    year: "2026",
-    title: "Software Developer",
-    description: "Built simple websites, scripts, and web tools using HTML, CSS, JavaScript, and workflow integrations."
-  },
-  {
-    year: "2025",
-    title: "Short-Form Video Editor",
-    description: "Edited short videos for social platforms, organized content assets, and prepared captions and versions."
-  },
-  {
-    year: "2025",
-    title: "Bookkeeper Assistant",
-    description: "Supported bookkeeping tasks such as organizing records, tracking transactions, and preparing summaries."
-  }
-];
+import { projects, skills, timeline } from "./data.js";
 
 const projectGrid = document.querySelector("[data-projects]");
 const skillsList = document.querySelector("[data-skills]");
@@ -61,7 +12,7 @@ function renderProjects() {
   projectGrid.innerHTML = projects
     .map(
       (project) => `
-        <article class="project-card">
+        <a class="project-card" href="${project.link}" aria-label="Open ${project.title} PDF">
           ${
             project.image
               ? `<img class="project-image" src="${project.image}" alt="${project.title}" />`
@@ -73,12 +24,12 @@ function renderProjects() {
             </div>
             <p>${project.description}</p>
             <span class="tag">${project.category}</span>
-            <a href="${project.link}" aria-label="View ${project.title}">
-              View case study
+            <span class="project-card-action" aria-hidden="true">
+              View PDF
               <i data-lucide="arrow-up-right"></i>
-            </a>
+            </span>
           </div>
-        </article>
+        </a>
       `
     )
     .join("");
