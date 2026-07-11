@@ -12,7 +12,7 @@ function renderProjects() {
   projectGrid.innerHTML = projects
     .map(
       (project) => `
-        <a class="project-card" href="${project.link}" aria-label="Open ${project.title} PDF">
+        <a class="project-card" href="${project.link}" aria-label="Open ${project.title} PDF ">
           ${
             project.image
               ? `<div class="project-image-viewer" data-drag-scroll>
@@ -36,6 +36,11 @@ function renderProjects() {
     )
     .join("");
 }
+
+//remove dragging
+projectGrid.addEventListener("dragstart", (event) => {
+  event.preventDefault();
+});
 
 function enableDragScroll() {
   document.querySelectorAll("[data-drag-scroll]").forEach((viewer) => {
