@@ -15,7 +15,9 @@ function renderProjects() {
         <a class="project-card" href="${project.link}" aria-label="Open ${project.title} PDF">
           ${
             project.image
-              ? `<img class="project-image" src="${project.image}" alt="${project.title}" />`
+              ? `<div class="project-image-viewer" data-drag-scroll>
+                  <img class="project-image" src="${project.image}" alt="${project.title}" draggable="false" />
+                </div>`
               : `<div class="project-placeholder">Placeholder</div>`
           }
           <div class="project-card-content">
@@ -33,6 +35,65 @@ function renderProjects() {
       `
     )
     .join("");
+}
+
+function enableDragScroll() {
+  document.querySelectorAll("[data-drag-scroll]").forEach((viewer) => {
+    let isDragging = false;
+    let didDrag = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+
+    viewer.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "mouse" || event.button !== 0 || viewer.scrollWidth <= viewer.clientWidth) {
+        return;
+      }
+
+      isDragging = true;
+      didDrag = false;
+      startX = event.clientX;
+      startScrollLeft = viewer.scrollLeft;
+      viewer.classList.add("dragging");
+      viewer.setPointerCapture(event.pointerId);
+    });
+
+    viewer.addEventListener("pointermove", (event) => {
+      if (!isDragging) {
+        return;
+      }
+
+      const deltaX = event.clientX - startX;
+      if (Math.abs(deltaX) > 4) {
+        didDrag = true;
+      }
+
+      viewer.scrollLeft = startScrollLeft - deltaX;
+    });
+
+    viewer.addEventListener("pointerup", (event) => {
+      if (!isDragging) {
+        return;
+      }
+
+      isDragging = false;
+      viewer.classList.remove("dragging");
+      if (viewer.hasPointerCapture(event.pointerId)) {
+        viewer.releasePointerCapture(event.pointerId);
+      }
+    });
+
+    viewer.addEventListener("pointercancel", () => {
+      isDragging = false;
+      viewer.classList.remove("dragging");
+    });
+
+    viewer.addEventListener("click", (event) => {
+      if (didDrag) {
+        event.preventDefault();
+        didDrag = false;
+      }
+    });
+  });
 }
 
 function renderSkills() {
@@ -76,6 +137,7 @@ function refreshIcons() {
 }
 
 renderProjects();
+enableDragScroll();
 renderSkills();
 renderTimeline();
 year.textContent = new Date().getFullYear();
