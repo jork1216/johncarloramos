@@ -1,4 +1,4 @@
-import { projects, skills, timeline } from "./data.js";
+import { projects, skills, timeline, certifications } from "./data.js";
 
 const projectGrid = document.querySelector("[data-projects]");
 const skillsList = document.querySelector("[data-skills]");
@@ -121,6 +121,24 @@ function renderTimeline() {
     .join("");
 }
 
+function renderCertifications() {
+  const container = document.querySelector("[data-certifications]");
+  if (!container) return;
+
+  container.innerHTML = certifications
+    .map(
+      (cert) => `
+      <div class="badge-card">
+        <img src="${cert.logo}" alt="${cert.issuer} logo" />
+        <h3>${cert.name}</h3>
+        <span>${cert.issuer} · ${cert.year}</span>
+      </div>
+    `
+    )
+    .join("");
+}
+
+
 function showToast(message) {
   toast.textContent = message;
   toast.classList.add("show");
@@ -145,6 +163,7 @@ renderProjects();
 enableDragScroll();
 renderSkills();
 renderTimeline();
+renderCertifications();
 year.textContent = new Date().getFullYear();
 
 refreshIcons();
