@@ -48,24 +48,10 @@ export const timeline = [
 
 export const certifications = [
   {
-    name: "Certification Name One",
-    issuer: "Issuing Platform",
-    year: "2024",
-    logo: "images/cert-logo-1.png",
-    url: "#" // optional: link to verify credential
-  },
-  {
-    name: "Certification Name Two",
-    issuer: "Issuing Platform",
-    year: "2024",
-    logo: "images/cert-logo-2.png",
-    url: "#"
-  },
-  {
-    name: "Certification Name Three",
-    issuer: "Issuing Platform",
-    year: "2023",
-    logo: "images/cert-logo-3.png",
-    url: "#"
-  },
+    name: "Essentials: Your First Workflows",
+    issuer: "n8n",
+    year: "2026",
+    logo: "images/n8n.jpg",
+    url: "https://learn.n8n.io/certificates/75f554836fdb4af881d7f6c92ae94975"
+  }
 ];

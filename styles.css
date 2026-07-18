@@ -553,6 +553,14 @@ svg {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.badge-card:hover,
+.badge-card:focus-visible {
+  border-color: color-mix(in srgb, var(--accent) 70%, var(--line));
+  transform: translateY(-2px);
+  outline: none;
 }
 
 .badge-card img {

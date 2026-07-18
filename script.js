@@ -128,11 +128,11 @@ function renderCertifications() {
   container.innerHTML = certifications
     .map(
       (cert) => `
-      <div class="badge-card">
+      <a class="badge-card" href="${cert.url || "#"}" target="_blank" rel="noopener">
         <img src="${cert.logo}" alt="${cert.issuer} logo" />
         <h3>${cert.name}</h3>
         <span>${cert.issuer} · ${cert.year}</span>
-      </div>
+      </a>
     `
     )
     .join("");
